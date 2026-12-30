@@ -1,16 +1,125 @@
-# React + Vite
+# Credora – Intelligent Credit Risk Assessment Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Smarter Credit Decisions. Better Lending Confidence.**
 
-Currently, two official plugins are available:
+Credora is an AI-powered credit risk assessment platform designed to help Non-Banking Financial Companies (NBFCs) evaluate borrower creditworthiness, analyze financial profiles, and make more informed lending decisions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## About Credora
 
-## React Compiler
+Traditional credit assessment can be time-consuming and challenging, especially when evaluating multiple borrower profiles.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Credora aims to simplify this process through an intelligent platform that combines borrower information, credit scores, financial indicators, and AI-assisted risk analysis.
 
-## Expanding the Oxlint configuration
+Our goal is to make credit risk assessment more transparent, efficient, and accessible.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Problem Statement
+
+NBFCs face challenges in assessing borrower creditworthiness, identifying potential loan default risks, and managing financial portfolios efficiently.
+
+Credora addresses these challenges by providing a centralized platform for borrower analysis and risk visualization.
+
+## Key Features
+
+### 1. AI-Powered Risk Assessment
+- Analyze borrower financial information.
+- Generate risk assessment insights.
+- Identify potential financial risk indicators.
+
+### 2. Credit Score Analysis
+- Maintain borrower credit score information.
+- Review repayment behaviour.
+- Understand borrower creditworthiness.
+
+### 3. Risk Categorization
+- Low Risk – Green
+- Medium Risk – Amber
+- High Risk – Red
+
+Color-coded risk indicators help lenders quickly understand borrower risk levels.
+
+### 4. Interactive Dashboard
+- Overview of loan portfolios.
+- Risk distribution charts.
+- Borrower statistics.
+- Financial insights and analytics.
+
+### 5. Borrower Profile Management
+- Store borrower details.
+- Review financial information.
+- Track credit-related indicators.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript |
+| UI Styling | Styled Components |
+| Backend | Node.js, Express.js |
+| Database | [Add your database] |
+| AI/ML | [Add your AI/ML tools] |
+| Charts | [Add your chart library] |
+
+## Project Structure
+
+```text
+Credora/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── ...
+│   └── package.json
+│
+├── backend/
+│   ├── routes/
+│   ├── controllers/
+│   ├── models/
+│   └── server.js
+│
+├── README.md
+└── .gitignore
+```
+
+*Update this structure to match the actual project folders.*
+
+## Getting Started
+
+### Prerequisites
+- Node.js
+- npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd Credora
+```
+
+### 2. Install Frontend Dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### 3. Install Backend Dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the backend folder.
+
+Add the required configuration:
+
+```env
+PORT=5000
+DATABASE_URL=your_database_url
+AI_API_KEY=your_api_key
+```
+
+Use the actual environment variable names required by your application. Never upload your `.
