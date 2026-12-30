@@ -1,0 +1,10 @@
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { ChartCard, ChartHeader, ChartSurface, TooltipBox, TooltipTitle, TooltipText } from './ChartPrimitives.jsx'
+
+function TooltipView({active,payload,label}){if(!active||!payload?.length)return null;return <TooltipBox><TooltipTitle>{label}</TooltipTitle><TooltipText>{payload[0].value} borrower(s) in current demo sample</TooltipText></TooltipBox>}
+export default function ScoreDistribution({borrowers=[]}){
+ const bins=[['300–549',300,549],['550–649',550,649],['650–699',650,699],['700–749',700,749],['750–900',750,900]]
+ const data=bins.map(([label,min,max])=>({range:label,count:borrowers.filter(b=>b.credit>=min&&b.credit<=max).length}))
+ if(!borrowers.length)return <ChartCard><ChartHeader><div><h2>Credit Score Distribution</h2><p>Borrower distribution by score range</p></div></ChartHeader><ChartSurface height={250}><div style={{height:'100%',display:'grid',placeItems:'center',color:'#77736E',fontSize:12}}>No credit score data available.</div></ChartSurface></ChartCard>
+ return <ChartCard><ChartHeader><div><h2>Credit Score Distribution</h2><p>Current demo borrower sample · {borrowers.length} records</p></div></ChartHeader><ChartSurface><ResponsiveContainer width="100%" height="100%"><BarChart data={data}><CartesianGrid stroke="#E6E1D9" strokeDasharray="3 3" vertical={false}/><XAxis dataKey="range" label={{value:'Credit score range',position:'insideBottom',offset:-2,fontSize:9,fill:'#77736E'}} stroke="#77736E" fontSize={9} tickLine={false}/><YAxis allowDecimals={false} label={{value:'Borrowers',angle:-90,position:'insideLeft',fontSize:9,fill:'#77736E'}} stroke="#77736E" fontSize={10} tickLine={false} axisLine={false}/><Tooltip content={<TooltipView/>}/><Bar dataKey="count" radius={[5,5,0,0]} animationDuration={800}>{data.map(x=><Cell key={x.range} fill={x.range==='750–900'?'#E76F35':'#E6E1D9'}/>)}</Bar></BarChart></ResponsiveContainer></ChartSurface></ChartCard>
+}

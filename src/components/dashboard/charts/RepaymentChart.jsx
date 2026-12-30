@@ -1,0 +1,9 @@
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { ChartCard, ChartHeader, ChartSurface, TooltipBox, TooltipTitle, TooltipText } from './ChartPrimitives.jsx'
+
+function TooltipView({active,payload,label}){if(!active||!payload?.length)return null;const total=payload.reduce((s,x)=>s+x.value,0);return <TooltipBox><TooltipTitle>{label}</TooltipTitle>{payload.map(x=><TooltipText key={x.dataKey}>{x.name}: {x.value} · {total?Math.round(x.value/total*100):0}% of recorded signals</TooltipText>)}</TooltipBox>}
+export default function RepaymentChart({borrowers=[]}){
+ const data=borrowers.map(b=>({name:b.name.split(' ')[0],delayed:b.delay||0,partial:b.partial||0,missed:b.missed||0}))
+ if(!borrowers.length)return <ChartCard><ChartHeader><div><h2>Repayment Behaviour</h2><p>Recorded repayment signals</p></div></ChartHeader><ChartSurface height={250}><div style={{height:'100%',display:'grid',placeItems:'center',color:'#77736E',fontSize:12}}>No repayment behaviour data available.</div></ChartSurface></ChartCard>
+ return <ChartCard><ChartHeader><div><h2>Repayment Behaviour</h2><p>Recorded delayed, partial and missed signals · on-time history unavailable</p></div></ChartHeader><ChartSurface><ResponsiveContainer width="100%" height="100%"><BarChart data={data} barGap={3}><CartesianGrid stroke="#E6E1D9" strokeDasharray="3 3" vertical={false}/><XAxis dataKey="name" stroke="#77736E" fontSize={9} tickLine={false}/><YAxis allowDecimals={false} stroke="#77736E" fontSize={10} tickLine={false} axisLine={false}/><Tooltip content={<TooltipView/>}/><Bar dataKey="delayed" name="Delayed" fill="#E6A23C" radius={[4,4,0,0]} animationDuration={800}/><Bar dataKey="partial" name="Partial" fill="#E76F35" radius={[4,4,0,0]} animationDuration={800}/><Bar dataKey="missed" name="Missed" fill="#D94B45" radius={[4,4,0,0]} animationDuration={800}/></BarChart></ResponsiveContainer></ChartSurface></ChartCard>
+}

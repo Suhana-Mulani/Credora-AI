@@ -1,0 +1,11 @@
+import { useMemo, useState } from 'react'
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { ChartCard, ChartHeader, ChartSurface, TooltipBox, TooltipTitle, TooltipText } from './ChartPrimitives.jsx'
+
+function TooltipView({active,payload,label}){if(!active||!payload?.length)return null;return <TooltipBox><TooltipTitle>{label}</TooltipTitle>{payload.map(x=><TooltipText key={x.dataKey}>{x.name}: {x.value}</TooltipText>)}</TooltipBox>}
+export default function TrendChart({data=[]}){
+ const [range,setRange]=useState('6M')
+ const rows=useMemo(()=>range==='3M'?data.slice(-3):data,[data,range])
+ if(!data.length)return <ChartCard><ChartHeader><div><h2>Credit Risk Trends</h2><p>Monthly risk distribution</p></div></ChartHeader><ChartSurface height={250}><div style={{height:'100%',display:'grid',placeItems:'center',color:'#77736E',fontSize:12}}>No trend data available.</div></ChartSurface></ChartCard>
+ return <ChartCard><ChartHeader><div><h2>Portfolio Cash & Repayment Trend</h2><p>Existing synthetic monthly data · 3M / 6M range</p></div><div style={{display:'flex',gap:5}}>{['3M','6M'].map(x=><button key={x} onClick={()=>setRange(x)} style={{border:'1px solid #E6E1D9',borderRadius:7,padding:'6px 9px',background:x===range?'#E76F35':'#fff',color:x===range?'#fff':'#77736E',fontSize:10,fontWeight:700}}>{x}</button>)}</div></ChartHeader><ChartSurface><ResponsiveContainer width="100%" height="100%"><AreaChart data={rows}><defs><linearGradient id="cashArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E76F35" stopOpacity=".22"/><stop offset="1" stopColor="#E76F35" stopOpacity="0"/></linearGradient></defs><CartesianGrid stroke="#E6E1D9" strokeDasharray="3 3" vertical={false}/><XAxis dataKey="m" stroke="#77736E" fontSize={10} tickLine={false}/><YAxis stroke="#77736E" fontSize={10} tickLine={false} axisLine={false}/><Tooltip content={<TooltipView/>}/><Area type="monotone" dataKey="cash" name="Cash flow" stroke="#E76F35" fill="url(#cashArea)" strokeWidth={2} animationDuration={800}/><Area type="monotone" dataKey="repay" name="Repayment" stroke="#27966B" fill="transparent" strokeWidth={2} animationDuration={800}/></AreaChart></ResponsiveContainer></ChartSurface></ChartCard>
+}
