@@ -10,7 +10,11 @@ import RegistrationPage from './components/auth/RegistrationPage.jsx'
 import Logo from './components/common/Logo.jsx'
 import FinancialHealthChart from './components/dashboard/charts/FinancialHealthChart.jsx'
 import RiskAssessmentPage from './components/dashboard/RiskAssessmentPage.jsx'
-import { BorrowersPage, ProfilePage, AlertsPage, InterventionPage, AuditPage, SettingsPage, PortfolioAnalyticsPage, AIInsightsPage } from './components/dashboard/AuthenticatedPages.jsx'
+import { BorrowersPage, ProfilePage, AlertsPage, InterventionPage, AuditPage } from './components/dashboard/AuthenticatedPages.jsx'
+import PortfolioAnalyticsPage from './components/dashboard/PortfolioAnalyticsPage.jsx'
+import SettingsPage from './components/dashboard/SettingsPage.jsx'
+import AIInsightsPage from './components/dashboard/AIInsightsPage.jsx'
+import AssessmentHistoryPage from './components/dashboard/AssessmentHistoryPage.jsx'
 import { Area, AreaChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { AlertTriangle, ArrowRight, Bell, CheckCircle2, ChevronRight, CircleDollarSign, Eye, EyeOff, FileText, LayoutDashboard, LockKeyhole, Menu, Search, TrendingDown, Users } from 'lucide-react'
 
@@ -109,7 +113,7 @@ function Audit(){return <AuditPage/>}
 function Settings(){return <SettingsPage/>}
 
 function AppRoutes(){
- return <Routes><Route path="/" element={<Landing/>}/><Route path="/login" element={<Auth/>}/><Route path="/register" element={<RegistrationPage/>}/><Route path="/forgot-password" element={<ForgotPassword/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/borrowers" element={<Borrowers/>}/><Route path="/borrower/:id" element={<Profile/>}/><Route path="/alerts" element={<Alerts/>}/><Route path="/interventions" element={<Intervention/>}/><Route path="/audit" element={<Audit/>}/><Route path="/risk-assessment" element={<RiskAssessmentPage borrowers={borrowers}/>}/><Route path="/portfolio-analytics" element={<PortfolioAnalyticsPage borrowers={borrowers} pie={pie}/>}/><Route path="/ai-insights" element={<AIInsightsPage alerts={alerts}/>}/><Route path="/assessment-history" element={<AuditPage/>}/><Route path="/settings" element={<Settings/>}/></Routes>
+ return <Routes><Route path="/" element={<Landing/>}/><Route path="/login" element={<Auth/>}/><Route path="/register" element={<RegistrationPage/>}/><Route path="/forgot-password" element={<ForgotPassword/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/borrowers" element={<Borrowers/>}/><Route path="/borrower/:id" element={<Profile/>}/><Route path="/alerts" element={<Alerts/>}/><Route path="/interventions" element={<Intervention/>}/><Route path="/audit" element={<Audit/>}/><Route path="/risk-assessment" element={<RiskAssessmentPage borrowers={borrowers}/>}/><Route path="/portfolio-analytics" element={<PortfolioAnalyticsPage borrowers={borrowers} pie={pie}/>}/><Route path="/ai-insights" element={<AIInsightsPage alerts={alerts}/>}/><Route path="/assessment-history" element={<AssessmentHistoryPage/>}/><Route path="/settings" element={<Settings/>}/></Routes>
 }
 export default function App(){return <ThemeProvider theme={theme}><Global/><BrowserRouter><AppRoutes/></BrowserRouter></ThemeProvider>}
 

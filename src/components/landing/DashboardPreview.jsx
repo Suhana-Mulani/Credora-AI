@@ -18,9 +18,24 @@ const Frame = styled.div`
   box-shadow: 0 28px 70px rgba(32, 37, 34, 0.22);
   overflow: hidden;
 `;
-const TooltipBox=styled.div`background:#F7F5F0;border:1px solid #E6E1D9;border-radius:8px;padding:9px 11px;box-shadow:0 12px 30px rgba(25,25,25,.32);color:#191919`
-const TooltipTitle=styled.div`font-size:10px;font-weight:800;margin-bottom:5px`
-const TooltipText=styled.div`font-size:9px;color:#77736E;line-height:1.5`
+const TooltipBox = styled.div`
+  background: #f7f5f0;
+  border: 1px solid #e6e1d9;
+  border-radius: 8px;
+  padding: 9px 11px;
+  box-shadow: 0 12px 30px rgba(25, 25, 25, 0.32);
+  color: #191919;
+`;
+const TooltipTitle = styled.div`
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 5px;
+`;
+const TooltipText = styled.div`
+  font-size: 9px;
+  color: #77736e;
+  line-height: 1.5;
+`;
 const Top = styled.div`
   display: flex;
   justify-content: space-between;
@@ -105,9 +120,18 @@ const data = [
   { m: "Dec", risk: 62, repay: 76 },
 ];
 
-function PreviewTooltip({active,payload,label}) {
- if(!active||!payload?.length)return null
- return <TooltipBox><TooltipTitle>{label}</TooltipTitle>{payload.map(x=><TooltipText key={x.dataKey}>{x.name==='risk'?'Risk':'Repayment'}: {x.value}</TooltipText>)}</TooltipBox>
+function PreviewTooltip({ active, payload, label }) {
+  if (!active || !payload?.length) return null;
+  return (
+    <TooltipBox>
+      <TooltipTitle>{label}</TooltipTitle>
+      {payload.map((x) => (
+        <TooltipText key={x.dataKey}>
+          {x.name === "risk" ? "Risk" : "Repayment"}: {x.value}
+        </TooltipText>
+      ))}
+    </TooltipBox>
+  );
 }
 
 export default function DashboardPreview() {
@@ -144,7 +168,7 @@ export default function DashboardPreview() {
                 <CartesianGrid stroke="#344238" strokeDasharray="3 3" />
                 <XAxis dataKey="m" hide />
                 <YAxis hide />
-                <Tooltip content={<PreviewTooltip/>} />
+                <Tooltip content={<PreviewTooltip />} />
                 <Line dataKey="repay" stroke="#F7F5F0" strokeWidth={2} />
                 <Line dataKey="risk" stroke="#D94B45" strokeWidth={2} />
               </LineChart>
