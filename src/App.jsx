@@ -51,13 +51,36 @@ const IconBox=styled.div`width:42px;height:42px;border-radius:11px;background:#E
 const Muted=styled.p`color:#7A7A74;line-height:1.6;margin:0;font-size:14px`
 
 const borrowers=[
- {id:'LS-1001',name:'Aarav Sharma',employment:'Salaried',income:'â‚¹8â€“12L',loan:'â‚¹12,00,000',outstanding:'â‚¹7,40,000',emi:'â‚¹28,500',status:'Active',credit:782,risk:78,cat:'Critical',scoreSource:'Illustrative bureau',updated:'14 Dec 2025',active:4,overdue:1,history:'8 years',delay:3,partial:2,missed:1,balance:42},
- {id:'LS-1002',name:'Meera Iyer',employment:'Self-employed',income:'â‚¹6â€“8L',loan:'â‚¹8,50,000',outstanding:'â‚¹5,10,000',emi:'â‚¹21,000',status:'Active',credit:741,risk:46,cat:'Moderate',scoreSource:'Illustrative bureau',updated:'11 Dec 2025',active:3,overdue:0,history:'6 years',delay:1,partial:0,missed:0,balance:68},
- {id:'LS-1003',name:'Rohan Kapoor',employment:'Salaried',income:'â‚¹12â€“18L',loan:'â‚¹18,00,000',outstanding:'â‚¹10,80,000',emi:'â‚¹39,500',status:'Active',credit:816,risk:18,cat:'Low',scoreSource:'Illustrative bureau',updated:'10 Dec 2025',active:5,overdue:0,history:'10 years',delay:0,partial:0,missed:0,balance:82},
- {id:'LS-1004',name:'Nisha Patel',employment:'Professional',income:'â‚¹10â€“15L',loan:'â‚¹15,00,000',outstanding:'â‚¹9,20,000',emi:'â‚¹34,000',status:'Active',credit:695,risk:62,cat:'High',scoreSource:'Illustrative bureau',updated:'09 Dec 2025',active:4,overdue:1,history:'7 years',delay:2,partial:1,missed:0,balance:51},
- {id:'LS-1005',name:'Kabir Singh',employment:'Salaried',income:'â‚¹5â€“7L',loan:'â‚¹6,50,000',outstanding:'â‚¹4,20,000',emi:'â‚¹17,500',status:'Overdue',credit:618,risk:86,cat:'Critical',scoreSource:'Illustrative bureau',updated:'08 Dec 2025',active:2,overdue:2,history:'5 years',delay:4,partial:2,missed:2,balance:31}
+ {id:'LS-1001',name:'Aarav Sharma',employment:'Salaried',income:'₹8–12L',loan:'₹12,00,000',outstanding:'₹17,40,000',emi:'₹28,500',status:'Active',credit:782,risk:78,cat:'Critical',scoreSource:'Illustrative bureau',updated:'14 Dec 2025',active:4,overdue:1,history:'8 years',delay:3,partial:2,missed:1,balance:42},
+ {id:'LS-1002',name:'Meera Iyer',employment:'Self-employed',income:'₹6–8L',loan:'₹8,50,000',outstanding:'₹5,10,000',emi:'₹21,000',status:'Active',credit:741,risk:46,cat:'Moderate',scoreSource:'Illustrative bureau',updated:'11 Dec 2025',active:3,overdue:0,history:'6 years',delay:1,partial:0,missed:0,balance:68},
+ {id:'LS-1003',name:'Rohan Kapoor',employment:'Salaried',income:'₹12–18L',loan:'₹18,00,000',outstanding:'₹10,80,000',emi:'₹39,500',status:'Active',credit:816,risk:18,cat:'Low',scoreSource:'Illustrative bureau',updated:'10 Dec 2025',active:5,overdue:0,history:'10 years',delay:0,partial:0,missed:0,balance:82},
+ {id:'LS-1004',name:'Nisha Patel',employment:'Professional',income:'₹10–15L',loan:'₹15,00,000',outstanding:'₹9,20,000',emi:'₹34,000',status:'Active',credit:695,risk:62,cat:'High',scoreSource:'Illustrative bureau',updated:'09 Dec 2025',active:4,overdue:1,history:'7 years',delay:2,partial:1,missed:0,balance:51},
+ {id:'LS-1005',name:'Kabir Singh',employment:'Salaried',income:'₹5–7L',loan:'₹6,50,000',outstanding:'₹4,20,000',emi:'₹17,500',status:'Overdue',credit:618,risk:86,cat:'Critical',scoreSource:'Illustrative bureau',updated:'08 Dec 2025',active:2,overdue:2,history:'5 years',delay:4,partial:2,missed:2,balance:31},
+ {id:'LS-1006',name:'Ishita Rao',employment:'Professional',income:'₹9–14L',loan:'₹9,50,000',outstanding:'₹6,35,000',emi:'₹24,500',status:'Active',credit:765,risk:24,cat:'Low',scoreSource:'Illustrative bureau',updated:'07 Dec 2025',active:4,overdue:0,history:'8 years',delay:0,partial:0,missed:0,balance:79},
+ {id:'LS-1007',name:'Dev Malhotra',employment:'Self-employed',income:'₹7–10L',loan:'₹11,00,000',outstanding:'₹7,85,000',emi:'₹30,000',status:'Active',credit:704,risk:54,cat:'Moderate',scoreSource:'Illustrative bureau',updated:'06 Dec 2025',active:3,overdue:1,history:'6 years',delay:1,partial:1,missed:0,balance:58},
+ {id:'LS-1008',name:'Zoya Khan',employment:'Salaried',income:'₹14–20L',loan:'₹22,00,000',outstanding:'₹13,20,000',emi:'₹48,000',status:'Active',credit:825,risk:12,cat:'Low',scoreSource:'Illustrative bureau',updated:'05 Dec 2025',active:6,overdue:0,history:'11 years',delay:0,partial:0,missed:0,balance:88},
+ {id:'LS-1009',name:'Vihaan Gupta',employment:'Salaried',income:'₹6–9L',loan:'₹7,80,000',outstanding:'₹5,45,000',emi:'₹20,500',status:'Active',credit:671,risk:49,cat:'Moderate',scoreSource:'Illustrative bureau',updated:'04 Dec 2025',active:3,overdue:0,history:'5 years',delay:1,partial:0,missed:0,balance:64},
+ {id:'LS-1010',name:'Anaya Bose',employment:'Professional',income:'₹5–7L',loan:'₹5,60,000',outstanding:'₹4,10,000',emi:'₹16,000',status:'Overdue',credit:638,risk:72,cat:'High',scoreSource:'Illustrative bureau',updated:'03 Dec 2025',active:2,overdue:2,history:'4 years',delay:3,partial:1,missed:1,balance:39},
+ {id:'LS-1011',name:'Reyansh Joshi',employment:'Salaried',income:'₹10–16L',loan:'₹13,50,000',outstanding:'₹8,25,000',emi:'₹34,500',status:'Active',credit:792,risk:21,cat:'Low',scoreSource:'Illustrative bureau',updated:'02 Dec 2025',active:5,overdue:0,history:'9 years',delay:0,partial:0,missed:0,balance:84},
+ {id:'LS-1012',name:'Tara Menon',employment:'Self-employed',income:'₹7–11L',loan:'₹9,00,000',outstanding:'₹6,15,000',emi:'₹23,000',status:'Active',credit:728,risk:58,cat:'Moderate',scoreSource:'Illustrative bureau',updated:'01 Dec 2025',active:3,overdue:1,history:'7 years',delay:2,partial:1,missed:0,balance:55}
 ]
 const cash=[{m:'Jul',cash:74,repay:61},{m:'Aug',cash:77,repay:65},{m:'Sep',cash:72,repay:68},{m:'Oct',cash:81,repay:70},{m:'Nov',cash:78,repay:73},{m:'Dec',cash:86,repay:76}]
+const riskHistory=[
+ {m:'Jul',high:230,medium:410,low:608},
+ {m:'Aug',high:238,medium:402,low:608},
+ {m:'Sep',high:232,medium:407,low:609},
+ {m:'Oct',high:245,medium:397,low:606},
+ {m:'Nov',high:249,medium:390,low:609},
+ {m:'Dec',high:237,medium:387,low:624}
+]
+const onTimeHistory=[
+ {m:'Jul',onTime:1098},
+ {m:'Aug',onTime:1112},
+ {m:'Sep',onTime:1105},
+ {m:'Oct',onTime:1134},
+ {m:'Nov',onTime:1151},
+ {m:'Dec',onTime:1168}
+]
 const pie=[{name:'Low',value:42,color:'#27966B'},{name:'Moderate',value:31,color:'#E6A23C'},{name:'High',value:19,color:'#D94B45'},{name:'Critical',value:8,color:'#EF5B64'}]
 const alerts=[
  {borrower:'Aarav Sharma',type:'Repeated EMI delays',severity:'Critical',date:'28 Dec 2025',factor:'3 consecutive delays, partial payments, falling balance',action:'Call borrower and offer structured review'},
@@ -96,7 +119,7 @@ function ForgotPassword(){
 function Shell({children}){return <DashboardShell>{children}</DashboardShell>}
 
 function Dashboard(){
- return <DashboardShell><OverviewDashboard borrowers={borrowers} cash={cash} pie={pie} alerts={alerts}/></DashboardShell>
+ return <DashboardShell><OverviewDashboard borrowers={borrowers} cash={cash} pie={pie} alerts={alerts} riskHistory={riskHistory} onTimeHistory={onTimeHistory}/></DashboardShell>
 }
 
 function Borrowers(){
